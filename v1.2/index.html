@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulatu & Ikasi — Formulación Inorgánica</title>
+  <style>
+    :root {
+      --primary: #96BF48;
+      --primary-dark: #6E912C;
+      --primary-darker: #4B661B;
+      --primary-light: #F2F7E6;
+      --primary-border: #C8DE9A;
+      --accent-soft: #E5F0CD;
+      --text: #1F2912;
+      --text-muted: #52613A;
+      --bg: #F7FAF2;
+      --card: #FFFFFF;
+      --danger: #C62828;
+      --danger-bg: #FFEBEE;
+      --success: #2E7D32;
+      --success-bg: #E8F5E9;
+      --shadow: 0 4px 14px rgba(75, 102, 27, 0.1);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabecera fija superior con aviso legal y selector de idioma */
+    .top-banner {
+      background-color: var(--primary-darker);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .legal-notice {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #F2F7E6;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 3px;
+      border-radius: 20px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-darker);
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    /* Pantalla principal / Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFFFF;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      opacity: 0.95;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Barra de nivel global */
+    .level-bar {
+      background: var(--card);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .level-label {
+      font-weight: 700;
+      color: var(--primary-darker);
+      font-size: 0.92rem;
+    }
+
+    .level-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-btn {
+      border: 2px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary-darker);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .level-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #FFFFFF;
+    }
+
+    /* Menú de navegación principal */
+    .main-menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 2px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(75, 102, 27, 0.06);
+    }
+
+    .menu-card:hover, .menu-card.active {
+      border-color: var(--primary-dark);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-card h3 {
+      font-size: 1rem;
+      color: var(--primary-darker);
+      margin-bottom: 4px;
+    }
+
+    .menu-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Secciones */
+    .section {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section.active { display: block; }
+
+    .section-title {
+      font-size: 1.3rem;
+      color: var(--primary-darker);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Controles de práctica */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary-darker);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary-dark);
+      border-color: var(--primary-darker);
+      color: #FFFFFF;
+    }
+
+    .dir-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Tarjeta de ejercicio */
+    .exercise-box {
+      background: var(--primary-light);
+      border: 2px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-darker);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .prompt-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .prompt-main {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: var(--primary-darker);
+      margin: 10px 0 18px;
+    }
+
+    .answer-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .answer-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border: 2px solid var(--primary-border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .answer-input:focus {
+      border-color: var(--primary-dark);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--primary-darker);
+    }
+
+    .btn-secondary:hover { background: var(--primary-border); }
+
+    /* Retroalimentación */
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: var(--success-bg);
+      border: 1.5px solid #A5D6A7;
+      color: var(--success);
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: var(--danger-bg);
+      border: 1.5px solid #EF9A9A;
+      color: var(--danger);
+    }
+
+    .feedback p { margin-top: 4px; color: var(--text); }
+
+    .ox-breakdown {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1px dashed #C62828;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .ox-breakdown-title {
+      font-weight: 700;
+      color: var(--primary-darker);
+      margin-bottom: 6px;
+    }
+
+    .ox-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      margin: 2px 3px 2px 0;
+      border-radius: 6px;
+      background: #EEEEEE;
+      color: #424242;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .ox-chip.used {
+      background: var(--primary-darker);
+      color: #FFFFFF;
+      font-weight: 800;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .hint-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Tablas */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    th, td {
+      border: 1px solid var(--primary-border);
+      padding: 9px 11px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--primary-light);
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      color: var(--primary-darker);
+      margin: 18px 0 8px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    /* Teoría cards */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .theory-card {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .theory-card h4 {
+      color: var(--primary-darker);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .theory-card p {
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    /* Simulacro */
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-darker);
+    }
+
+    .summary-box {
+      background: var(--primary-light);
+      border: 2px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-darker);
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabecera superior fija obligatoria -->
+  <header class="top-banner">
+    <div id="legalNotice" class="legal-notice"></div>
+    <div class="lang-toggle" role="group" aria-label="Idioma / Hizkuntza">
+      <button class="lang-btn active" id="btnES" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" id="btnEUS" onclick="setLang('eus')">EUS</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1 id="appTitle">Formulatu & Ikasi — Formulación Inorgánica</h1>
+      <p id="appSubtitle"></p>
+    </section>
+
+    <!-- Selector de los dos niveles -->
+    <section class="level-bar">
+      <div class="level-label" id="levelLabel"></div>
+      <div class="level-buttons">
+        <button class="level-btn active" id="lvl1Btn" onclick="setLevel(1)"></button>
+        <button class="level-btn" id="lvl2Btn" onclick="setLevel(2)"></button>
+      </div>
+    </section>
+
+    <!-- Menú principal -->
+    <nav class="main-menu" id="mainMenu">
+      <button class="menu-card active" onclick="showSection('practice', this)">
+        <h3 id="navPracticeTitle"></h3>
+        <p id="navPracticeDesc"></p>
+      </button>
+      <button class="menu-card" onclick="showSection('exam', this)">
+        <h3 id="navExamTitle"></h3>
+        <p id="navExamDesc"></p>
+      </button>
+      <button class="menu-card" onclick="showSection('theory', this)">
+        <h3 id="navTheoryTitle"></h3>
+        <p id="navTheoryDesc"></p>
+      </button>
+      <button class="menu-card" onclick="showSection('oxstates', this)">
+        <h3 id="navOxTitle"></h3>
+        <p id="navOxDesc"></p>
+      </button>
+    </nav>
+
+    <!-- SECCIÓN 1: PRÁCTICA GUIADA -->
+    <section id="sec-practice" class="section active">
+      <h2 class="section-title" id="practiceTitle"></h2>
+      <div class="dir-toggle">
+        <button class="chip active" id="dirF2N" onclick="setDirection('f2n')"></button>
+        <button class="chip" id="dirN2F" onclick="setDirection('n2f')"></button>
+      </div>
+      <div class="filters" id="familyFilters"></div>
+      <div class="exercise-box">
+        <div class="badge" id="pFamilyBadge"></div>
+        <div class="prompt-text" id="pPromptText"></div>
+        <div class="prompt-main" id="pPromptMain"></div>
+        <div class="answer-row">
+          <input type="text" id="pAnswer" class="answer-input" onkeydown="if(event.key==='Enter') checkPractice()" />
+          <button class="btn btn-primary" id="pCheckBtn" onclick="checkPractice()"></button>
+          <button class="btn btn-secondary" id="pNextBtn" onclick="nextPractice()"></button>
+        </div>
+        <div class="hint-text" id="pHint"></div>
+        <div class="feedback" id="pFeedback"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: SIMULACRO DE 10 PREGUNTAS -->
+    <section id="sec-exam" class="section">
+      <h2 class="section-title" id="examTitle"></h2>
+      <div id="examStartBox" class="summary-box">
+        <p id="examIntro"></p><br />
+        <button class="btn btn-primary" id="startExamBtn" onclick="startExam()"></button>
+      </div>
+      <div id="examPlayBox" style="display:none;">
+        <div class="quiz-progress">
+          <span id="examCounter"></span>
+          <span id="examScoreLive"></span>
+        </div>
+        <div class="exercise-box">
+          <div class="badge" id="eFamilyBadge"></div>
+          <div class="prompt-text" id="ePromptText"></div>
+          <div class="prompt-main" id="ePromptMain"></div>
+          <div class="answer-row">
+            <input type="text" id="eAnswer" class="answer-input" onkeydown="if(event.key==='Enter') checkExam()" />
+            <button class="btn btn-primary" id="eCheckBtn" onclick="checkExam()"></button>
+            <button class="btn btn-secondary" id="eNextBtn" onclick="nextExamQuestion()" style="display:none;"></button>
+          </div>
+          <div class="feedback" id="eFeedback"></div>
+        </div>
+      </div>
+      <div id="examSummaryBox" class="summary-box" style="display:none;">
+        <h3 id="summaryHeading"></h3>
+        <div class="summary-score" id="summaryScore"></div>
+        <div id="summaryDetails" class="table-wrap" style="margin-top:14px;"></div>
+        <button class="btn btn-primary" id="restartExamBtn" onclick="startExam()" style="margin-top:12px;"></button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TEORÍA Y REGLAS CLAVE -->
+    <section id="sec-theory" class="section">
+      <h2 class="section-title" id="theoryTitle"></h2>
+      <div class="theory-grid" id="theoryGrid"></div>
+    </section>
+
+    <!-- SECCIÓN 4: ESTADOS DE OXIDACIÓN (DOS TABLAS) -->
+    <section id="sec-oxstates" class="section">
+      <h2 class="section-title" id="oxTitle"></h2>
+
+      <h3 class="sub-heading" id="oxFreqHeading"></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thFreqGroup"></th>
+              <th id="thFreqElems"></th>
+              <th id="thFreqOx"></th>
+            </tr>
+          </thead>
+          <tbody id="oxFreqBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading" id="oxAllHeading"></h3>
+      <div class="grid-2">
+        <div class="table-wrap">
+          <h4 class="sub-heading" id="nonMetalsHeading" style="margin-top:4px;"></h4>
+          <table>
+            <thead>
+              <tr>
+                <th id="thNMElem"></th>
+                <th id="thNMSym"></th>
+                <th id="thNMOx"></th>
+              </tr>
+            </thead>
+            <tbody id="oxNonMetalsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <h4 class="sub-heading" id="metalsHeading" style="margin-top:4px;"></h4>
+          <table>
+            <thead>
+              <tr>
+                <th id="thMElem"></th>
+                <th id="thMSym"></th>
+                <th id="thMOx"></th>
+              </tr>
+            </thead>
+            <tbody id="oxMetalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentLang = 'es';
+    let currentLevel = 1; // 1: sin oxácidos ni oxisales | 2: todos
+    let currentDir = 'f2n'; // f2n | n2f
+    let activeFamilies = new Set(['oxidos', 'hidruros', 'peroxidos', 'hidroxidos', 'sales_binarias']);
+    let currentPractice = null;
+
+    // Simulacro
+    let examQuestions = [];
+    let examIndex = 0;
+    let examScore = 0;
+    let examStats = {};
+
+    const I18N = {
+      es: {
+        legal: 'Aplicación creada por a.arriba@irakasle.ehu.eus con la ayuda de una IA para generar el código (última revisión el 17 de diciembre de 2026). Esta herramienta puede tener fallos, así que todas las sugerencias o correcciones se atenderán por dicho correo electrónico.',
+        appTitle: 'Formulatu & Ikasi — Formulación Inorgánica',
+        appSubtitle: 'Práctica interactiva según el currículo del País Vasco para pruebas de Acceso a Ciclos Formativos y Acceso a la Universidad (+25 años).',
+        levelLabel: 'Nivel de dificultad:',
+        lvl1: 'Nivel 1 (Sin oxácidos ni oxisales)',
+        lvl2: 'Nivel 2 (Todos los compuestos)',
+        navPracticeTitle: 'Práctica guiada',
+        navPracticeDesc: 'Elige familias y practica en ambas direcciones.',
+        navExamTitle: 'Simulacro (10 preguntas)',
+        navExamDesc: 'Test mezclado con resumen final por familias.',
+        navTheoryTitle: 'Teoría y reglas clave',
+        navTheoryDesc: 'Resumen rápido de cada bloque y trampas típicas.',
+        navOxTitle: 'Estados de oxidación',
+        navOxDesc: 'Tabla de frecuentes y tabla completa de referencia.',
+        practiceTitle: 'Práctica guiada por familias',
+        dirF2N: 'Fórmula → Nombre',
+        dirN2F: 'Nombre → Fórmula',
+        pPromptF2N: 'Escribe el nombre correcto de:',
+        pPromptN2F: 'Escribe la fórmula química de (ej. H2O2):',
+        placeholder: 'Tu respuesta...',
+        check: 'Corregir',
+        next: 'Siguiente',
+        correct: '¡Correcto!',
+        incorrect: 'No es exacto.',
+        correctAnswerLabel: 'Respuesta correcta:',
+        hintText: 'En fórmulas puedes escribir los subíndices como números normales (ej: Ca(OH)2, H2SO4).',
+        examTitle: 'Simulacro de 10 preguntas',
+        examIntro: 'Se generarán 10 preguntas aleatorias del nivel seleccionado.',
+        startExam: 'Empezar simulacro',
+        restartExam: 'Repetir simulacro',
+        questionOf: 'Pregunta',
+        hits: 'Aciertos',
+        summaryHeading: 'Resumen del simulacro',
+        thFam: 'Familia',
+        thHits: 'Aciertos',
+        thTotal: 'Total',
+        theoryTitle: 'Teoría y reglas clave',
+        oxTitle: 'Estados de oxidación',
+        oxFreqHeading: 'Estados de oxidación más frecuentes',
+        thFreqGroup: 'Grupo',
+        thFreqElems: 'Elementos',
+        thFreqOx: 'N.º oxidación frecuentes',
+        oxAllHeading: 'Todos los estados de oxidación (Tabla completa)',
+        nonMetalsHeading: 'NO METALES',
+        metalsHeading: 'METALES',
+        thElem: 'Elemento',
+        thSym: 'Símbolo',
+        thOx: 'N.º oxidación',
+        oxBreakdownTitle: 'Números de oxidación posibles de los elementos (resaltado el usado aquí):',
+        families: {
+          oxidos: 'Óxidos',
+          hidruros: 'Hidruros e hidrácidos',
+          peroxidos: 'Peróxidos',
+          hidroxidos: 'Hidróxidos',
+          sales_binarias: 'Sales binarias',
+          oxacidos: 'Oxácidos',
+          oxisales: 'Oxisales'
+        }
+      },
+      eus: {
+        legal: 'Aplikazio hau a.arriba@irakasle.ehu.eus erabiltzaileak sortu du AA baten laguntzarekin kodea sortzeko (azken berrikuspena: 2026ko abenduaren 17a). Tresna honek akatsak izan ditzake; beraz, iradokizun edo zuzenketa guztiak helbide elektroniko horretan artatuko dira.',
+        appTitle: 'Formulatu & Ikasi — Formulazio Ez-organikoa',
+        appSubtitle: 'Praktika interaktiboa Euskal Herriko curriculumaren arabera, Lanbide Heziketarako sarbide-probetarako eta 25 urtetik gorakoen Unibertsitaterako sarbiderako.',
+        levelLabel: 'Zailtasun-maila:',
+        lvl1: '1. maila (Oxazido eta oxigatz gabe)',
+        lvl2: '2. maila (Konposatu guztiak)',
+        navPracticeTitle: 'Praktika gidatua',
+        navPracticeDesc: 'Aukeratu familiak eta praktikatu bi noranzkoetan.',
+        navExamTitle: 'Simulakroa (10 galdera)',
+        navExamDesc: 'Galdera nahasiak familien araberako laburpenarekin.',
+        navTheoryTitle: 'Teoria eta arau nagusiak',
+        navTheoryDesc: 'Multzo bakoitzaren laburpena eta ohiko akatsak.',
+        navOxTitle: 'Oxidazio-egoerak',
+        navOxDesc: 'Ohikoenen taula eta taula osoa.',
+        practiceTitle: 'Praktika gidatua familien arabera',
+        dirF2N: 'Formula → Izena',
+        dirN2F: 'Izena → Formula',
+        pPromptF2N: 'Idatzi konposatu honen izen zuzena:',
+        pPromptN2F: 'Idatzi konposatu honen formula (adib. H2O2):',
+        placeholder: 'Zure erantzuna...',
+        check: 'Zuzendu',
+        next: 'Hurrengoa',
+        correct: 'Zuzena!',
+        incorrect: 'Ez da zuzena.',
+        correctAnswerLabel: 'Erantzun zuzena:',
+        hintText: 'Formuletan azpiindizeak zenbaki arrunt gisa idatz ditzakezu (adib: Ca(OH)2, H2SO4).',
+        examTitle: '10 galderako simulakroa',
+        examIntro: 'Aukeratutako mailako 10 ausazko galdera sortuko dira.',
+        startExam: 'Hasi simulakroa',
+        restartExam: 'Errepikatu simulakroa',
+        questionOf: 'Galdera',
+        hits: 'Asmatzeak',
+        summaryHeading: 'Simulakroaren laburpena',
+        thFam: 'Familia',
+        thHits: 'Asmatuak',
+        thTotal: 'Guztira',
+        theoryTitle: 'Teoria eta arau nagusiak',
+        oxTitle: 'Oxidazio-egoerak',
+        oxFreqHeading: 'Oxidazio-egoera ohikoenak',
+        thFreqGroup: 'Taldea',
+        thFreqElems: 'Elementuak',
+        thFreqOx: 'Ohiko oxidazio-egoerak',
+        oxAllHeading: 'Oxidazio-egoera guztiak (Taula osoa)',
+        nonMetalsHeading: 'EZ-METALAK',
+        metalsHeading: 'METALAK',
+        thElem: 'Elementua',
+        thSym: 'Ikurra',
+        thOx: 'Oxidazio-egoera',
+        oxBreakdownTitle: 'Elementuen oxidazio-zenbaki posibleak (hemen erabilitakoa nabarmenduta):',
+        families: {
+          oxidos: 'Oxidoak',
+          hidruros: 'Hidruroak eta hidrazidoak',
+          peroxidos: 'Peroxidoak',
+          hidroxidos: 'Hidroxidoak',
+          sales_binarias: 'Gatz bitarrak',
+          oxacidos: 'Oxazidoak',
+          oxisales: 'Oxigatzak'
+        }
+      }
+    };
+
+    const OX_MAP = {
+      H: ['+1', '-1'],
+      O: ['-2', '-1'],
+      F: ['-1'],
+      Cl: ['+1', '+3', '+5', '+7', '-1'],
+      Br: ['+1', '+3', '+5', '+7', '-1'],
+      I: ['+1', '+3', '+5', '+7', '-1'],
+      S: ['+2', '+4', '+6', '-2'],
+      Se: ['+2', '+4', '+6', '-2'],
+      Te: ['+2', '+4', '+6', '-2'],
+      N: ['+3', '+5', '-3'],
+      P: ['+3', '+5', '-3'],
+      As: ['+3', '+5', '-3'],
+      Sb: ['+3', '+5', '-3'],
+      B: ['+3'],
+      C: ['-4', '+2', '+4'],
+      Si: ['+2', '+4'],
+      Li: ['+1'], Na: ['+1'], K: ['+1'], Rb: ['+1'], Cs: ['+1'], Ag: ['+1'],
+      Be: ['+2'], Mg: ['+2'], Ca: ['+2'], Sr: ['+2'], Ba: ['+2'], Ra: ['+2'], Zn: ['+2'], Cd: ['+2'],
+      Al: ['+3'],
+      Cu: ['+1', '+2'], Hg: ['+1', '+2'],
+      Au: ['+1', '+3'],
+      Fe: ['+2', '+3'], Co: ['+2', '+3'], Ni: ['+2', '+3'],
+      Sn: ['+2', '+4'], Pb: ['+2', '+4'], Pt: ['+2', '+4'],
+      Cr: ['+2', '+3', '+6'],
+      Mn: ['+2', '+3', '+4', '+6', '+7']
+    };
+
+    const COMPOUNDS = [
+      // ==================== ÓXIDOS (Nivel 1) ====================
+      { fam: 'oxidos', level: 1, f: 'Li2O', fHtml: 'Li<sub>2</sub>O', ox: [{ s: 'Li', u: '+1' }, { s: 'O', u: '-2' }], es: ['óxido de litio', 'monóxido de dilitio'], eus: ['litio oxidoa', 'dilitio monoxidoa'], expEs: 'El Li es +1 y el O es -2.', expEus: 'Li +1 da eta O -2.' },
+      { fam: 'oxidos', level: 1, f: 'Na2O', fHtml: 'Na<sub>2</sub>O', ox: [{ s: 'Na', u: '+1' }, { s: 'O', u: '-2' }], es: ['óxido de sodio', 'monóxido de disodio'], eus: ['sodio oxidoa', 'disodio monoxidoa'], expEs: 'El Na es +1 y el O es -2.', expEus: 'Na +1 da eta O -2.' },
+      { fam: 'oxidos', level: 1, f: 'K2O', fHtml: 'K<sub>2</sub>O', ox: [{ s: 'K', u: '+1' }, { s: 'O', u: '-2' }], es: ['óxido de potasio', 'monóxido de dipotasio'], eus: ['potasio oxidoa', 'dipotasio monoxidoa'], expEs: 'El K es +1 y el O es -2.', expEus: 'K +1 da eta O -2.' },
+      { fam: 'oxidos', level: 1, f: 'Ag2O', fHtml: 'Ag<sub>2</sub>O', ox: [{ s: 'Ag', u: '+1' }, { s: 'O', u: '-2' }], es: ['óxido de plata', 'monóxido de diplata'], eus: ['zilar oxidoa', 'dizilar monoxidoa'], expEs: 'La plata actúa con +1 y el O con -2.', expEus: 'Zilarrak +1ekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'BeO', fHtml: 'BeO', ox: [{ s: 'Be', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de berilio', 'monóxido de berilio'], eus: ['berilio oxidoa', 'berilio monoxidoa'], expEs: 'El Be es +2 y el O es -2; se simplifica Be2O2 a BeO.', expEus: 'Be +2 da eta O -2; Be2O2 -> BeO sinplifikatzen da.' },
+      { fam: 'oxidos', level: 1, f: 'MgO', fHtml: 'MgO', ox: [{ s: 'Mg', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de magnesio', 'monóxido de magnesio'], eus: ['magnesio oxidoa', 'magnesio monoxidoa'], expEs: 'El Mg es +2 y el O es -2; se simplifica.', expEus: 'Mg +2 da eta O -2; sinplifikatzen da.' },
+      { fam: 'oxidos', level: 1, f: 'CaO', fHtml: 'CaO', ox: [{ s: 'Ca', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de calcio', 'monóxido de calcio'], eus: ['kaltzio oxidoa', 'kaltzio monoxidoa'], expEs: 'El Ca es +2 y el O es -2.', expEus: 'Ca +2 da eta O -2.' },
+      { fam: 'oxidos', level: 1, f: 'BaO', fHtml: 'BaO', ox: [{ s: 'Ba', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de bario', 'monóxido de bario'], eus: ['bario oxidoa', 'bario monoxidoa'], expEs: 'El Ba es +2 y el O es -2.', expEus: 'Ba +2 da eta O -2.' },
+      { fam: 'oxidos', level: 1, f: 'ZnO', fHtml: 'ZnO', ox: [{ s: 'Zn', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de cinc', 'óxido de zinc', 'monóxido de cinc'], eus: ['zink oxidoa', 'zink monoxidoa'], expEs: 'El Zn es +2 y el O es -2.', expEus: 'Zn +2 da eta O -2.' },
+      { fam: 'oxidos', level: 1, f: 'Al2O3', fHtml: 'Al<sub>2</sub>O<sub>3</sub>', ox: [{ s: 'Al', u: '+3' }, { s: 'O', u: '-2' }], es: ['óxido de aluminio', 'trióxido de dialuminio'], eus: ['aluminio oxidoa', 'dialuminio trioxidoa'], expEs: 'El Al solo tiene estado +3 y el O es -2.', expEus: 'Aluminioak +3 egoera bakarra du eta O -2 da.' },
+      { fam: 'oxidos', level: 1, f: 'Cu2O', fHtml: 'Cu<sub>2</sub>O', ox: [{ s: 'Cu', u: '+1' }, { s: 'O', u: '-2' }], es: ['óxido de cobre(I)', 'óxido de dicobre'], eus: ['kobre(I) oxidoa', 'dikobre oxidoa'], expEs: 'El Cu actúa con +1 y el O con -2.', expEus: 'Cu-ak +1ekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'CuO', fHtml: 'CuO', ox: [{ s: 'Cu', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de cobre(II)', 'monóxido de cobre'], eus: ['kobre(II) oxidoa', 'kobre monoxidoa'], expEs: 'El Cu actúa con +2 y el O con -2.', expEus: 'Cu-ak +2rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'FeO', fHtml: 'FeO', ox: [{ s: 'Fe', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de hierro(II)', 'monóxido de hierro'], eus: ['burdina(II) oxidoa', 'burdina monoxidoa'], expEs: 'El Fe actúa con +2 y el O con -2.', expEus: 'Fe-ak +2rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'Fe2O3', fHtml: 'Fe<sub>2</sub>O<sub>3</sub>', ox: [{ s: 'Fe', u: '+3' }, { s: 'O', u: '-2' }], es: ['óxido de hierro(III)', 'trióxido de dihierro'], eus: ['burdina(III) oxidoa', 'diburdina trioxidoa'], expEs: 'El Fe actúa con +3 y el O con -2.', expEus: 'Fe-ak +3rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'PbO', fHtml: 'PbO', ox: [{ s: 'Pb', u: '+2' }, { s: 'O', u: '-2' }], es: ['óxido de plomo(II)', 'monóxido de plomo'], eus: ['berun(II) oxidoa', 'berun monoxidoa'], expEs: 'El Pb actúa con +2 y el O con -2.', expEus: 'Pb-ak +2rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'PbO2', fHtml: 'PbO<sub>2</sub>', ox: [{ s: 'Pb', u: '+4' }, { s: 'O', u: '-2' }], es: ['óxido de plomo(IV)', 'dióxido de plomo'], eus: ['berun(IV) oxidoa', 'berun dioxidoa'], expEs: 'El Pb actúa con +4 y el O con -2 (Pb2O4 -> PbO2).', expEus: 'Pb-ak +4rekin eta O-ak -2rekin jokatzen dute (Pb2O4 -> PbO2).' },
+      { fam: 'oxidos', level: 1, f: 'CO', fHtml: 'CO', ox: [{ s: 'C', u: '+2' }, { s: 'O', u: '-2' }], es: ['monóxido de carbono', 'óxido de carbono(II)'], eus: ['karbono monoxidoa', 'karbono(II) oxidoa'], expEs: 'El C actúa con +2 y el O con -2.', expEus: 'C-ak +2rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'CO2', fHtml: 'CO<sub>2</sub>', ox: [{ s: 'C', u: '+4' }, { s: 'O', u: '-2' }], es: ['dióxido de carbono', 'óxido de carbono(IV)'], eus: ['karbono dioxidoa', 'karbono(IV) oxidoa'], expEs: 'El C actúa con +4 y el O con -2.', expEus: 'C-ak +4rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'SO2', fHtml: 'SO<sub>2</sub>', ox: [{ s: 'S', u: '+4' }, { s: 'O', u: '-2' }], es: ['dióxido de azufre', 'óxido de azufre(IV)'], eus: ['sufre dioxidoa', 'sufre(IV) oxidoa'], expEs: 'El S actúa con +4 y el O con -2.', expEus: 'S-ak +4rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'SO3', fHtml: 'SO<sub>3</sub>', ox: [{ s: 'S', u: '+6' }, { s: 'O', u: '-2' }], es: ['trióxido de azufre', 'óxido de azufre(VI)'], eus: ['sufre trioxidoa', 'sufre(VI) oxidoa'], expEs: 'El S actúa con +6 y el O con -2.', expEus: 'S-ak +6rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'N2O3', fHtml: 'N<sub>2</sub>O<sub>3</sub>', ox: [{ s: 'N', u: '+3' }, { s: 'O', u: '-2' }], es: ['trióxido de dinitrógeno', 'óxido de nitrógeno(III)'], eus: ['dinitrogeno trioxidoa', 'nitrogeno(III) oxidoa'], expEs: 'El N actúa con +3 y el O con -2.', expEus: 'N-ak +3rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'N2O5', fHtml: 'N<sub>2</sub>O<sub>5</sub>', ox: [{ s: 'N', u: '+5' }, { s: 'O', u: '-2' }], es: ['pentaóxido de dinitrógeno', 'pentóxido de dinitrógeno', 'óxido de nitrógeno(V)'], eus: ['dinitrogeno pentaoxidoa', 'nitrogeno(V) oxidoa'], expEs: 'El N actúa con +5 y el O con -2.', expEus: 'N-ak +5ekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'Cl2O7', fHtml: 'Cl<sub>2</sub>O<sub>7</sub>', ox: [{ s: 'Cl', u: '+7' }, { s: 'O', u: '-2' }], es: ['heptaóxido de dicloro', 'heptóxido de dicloro', 'óxido de cloro(VII)'], eus: ['dikloro heptaoxidoa', 'kloro(VII) oxidoa'], expEs: 'El Cl actúa con +7 y el O con -2.', expEus: 'Cl-ak +7rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'CrO3', fHtml: 'CrO<sub>3</sub>', ox: [{ s: 'Cr', u: '+6' }, { s: 'O', u: '-2' }], es: ['trióxido de cromo', 'óxido de cromo(VI)'], eus: ['kromo trioxidoa', 'kromo(VI) oxidoa'], expEs: 'El Cr actúa con +6 y el O con -2.', expEus: 'Cr-ak +6rekin eta O-ak -2rekin jokatzen dute.' },
+      { fam: 'oxidos', level: 1, f: 'MnO2', fHtml: 'MnO<sub>2</sub>', ox: [{ s: 'Mn', u: '+4' }, { s: 'O', u: '-2' }], es: ['dióxido de manganeso', 'óxido de manganeso(IV)'], eus: ['manganeso dioxidoa', 'manganeso(IV) oxidoa'], expEs: 'El Mn actúa con +4 y el O con -2.', expEus: 'Mn-ak +4rekin eta O-ak -2rekin jokatzen dute.' },
+
+      // ==================== HIDRUROS E HIDRÁCIDOS (Nivel 1) ====================
+      { fam: 'hidruros', level: 1, f: 'LiH', fHtml: 'LiH', ox: [{ s: 'Li', u: '+1' }, { s: 'H', u: '-1' }], es: ['hidruro de litio'], eus: ['litio hidruroa'], expEs: 'Hidruro metálico: Li +1 y H -1.', expEus: 'Hidruro metalikoa: Li +1 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'NaH', fHtml: 'NaH', ox: [{ s: 'Na', u: '+1' }, { s: 'H', u: '-1' }], es: ['hidruro de sodio'], eus: ['sodio hidruroa'], expEs: 'Hidruro metálico: Na +1 y H -1.', expEus: 'Hidruro metalikoa: Na +1 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'KH', fHtml: 'KH', ox: [{ s: 'K', u: '+1' }, { s: 'H', u: '-1' }], es: ['hidruro de potasio'], eus: ['potasio hidruroa'], expEs: 'Hidruro metálico: K +1 y H -1.', expEus: 'Hidruro metalikoa: K +1 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'CaH2', fHtml: 'CaH<sub>2</sub>', ox: [{ s: 'Ca', u: '+2' }, { s: 'H', u: '-1' }], es: ['hidruro de calcio', 'dihidruro de calcio'], eus: ['kaltzio hidruroa', 'kaltzio dihidruroa'], expEs: 'Hidruro metálico: Ca +2 y H -1.', expEus: 'Hidruro metalikoa: Ca +2 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'MgH2', fHtml: 'MgH<sub>2</sub>', ox: [{ s: 'Mg', u: '+2' }, { s: 'H', u: '-1' }], es: ['hidruro de magnesio', 'dihidruro de magnesio'], eus: ['magnesio hidruroa', 'magnesio dihidruroa'], expEs: 'Hidruro metálico: Mg +2 y H -1.', expEus: 'Hidruro metalikoa: Mg +2 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'AlH3', fHtml: 'AlH<sub>3</sub>', ox: [{ s: 'Al', u: '+3' }, { s: 'H', u: '-1' }], es: ['hidruro de aluminio', 'trihidruro de aluminio'], eus: ['aluminio hidruroa', 'aluminio trihidruroa'], expEs: 'Hidruro metálico: Al +3 y H -1.', expEus: 'Hidruro metalikoa: Al +3 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'FeH2', fHtml: 'FeH<sub>2</sub>', ox: [{ s: 'Fe', u: '+2' }, { s: 'H', u: '-1' }], es: ['hidruro de hierro(II)', 'dihidruro de hierro'], eus: ['burdina(II) hidruroa', 'burdina dihidruroa'], expEs: 'Hidruro metálico: Fe +2 y H -1.', expEus: 'Hidruro metalikoa: Fe +2 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'FeH3', fHtml: 'FeH<sub>3</sub>', ox: [{ s: 'Fe', u: '+3' }, { s: 'H', u: '-1' }], es: ['hidruro de hierro(III)', 'trihidruro de hierro'], eus: ['burdina(III) hidruroa', 'burdina trihidruroa'], expEs: 'Hidruro metálico: Fe +3 y H -1.', expEus: 'Hidruro metalikoa: Fe +3 eta H -1.' },
+      { fam: 'hidruros', level: 1, f: 'NH3', fHtml: 'NH<sub>3</sub>', ox: [{ s: 'N', u: '-3' }, { s: 'H', u: '+1' }], es: ['amoníaco', 'amoniaco', 'trihidruro de nitrógeno', 'azano'], eus: ['amoniakoa', 'nitrogeno trihidruroa', 'azanoa'], expEs: 'Nombre propio aceptado: amoníaco.', expEus: 'Izen propio onartua: amoniakoa.' },
+      { fam: 'hidruros', level: 1, f: 'PH3', fHtml: 'PH<sub>3</sub>', ox: [{ s: 'P', u: '-3' }, { s: 'H', u: '+1' }], es: ['fosfano', 'fosfina', 'trihidruro de fósforo'], eus: ['fosfanoa', 'fosfina', 'fosforo trihidruroa'], expEs: 'Compuesto de fósforo e hidrógeno: fosfano.', expEus: 'Fosforo eta hidrogeno konposatua: fosfanoa.' },
+      { fam: 'hidruros', level: 1, f: 'AsH3', fHtml: 'AsH<sub>3</sub>', ox: [{ s: 'As', u: '-3' }, { s: 'H', u: '+1' }], es: ['arsano', 'arsina', 'trihidruro de arsénico'], eus: ['arsanoa', 'artsina', 'artseniko trihidruroa'], expEs: 'Compuesto de arsénico e hidrógeno: arsano.', expEus: 'Artseniko eta hidrogeno konposatua: arsanoa.' },
+      { fam: 'hidruros', level: 1, f: 'CH4', fHtml: 'CH<sub>4</sub>', ox: [{ s: 'C', u: '-4' }, { s: 'H', u: '+1' }], es: ['metano', 'tetrahidruro de carbono'], eus: ['metanoa', 'karbono tetrahidruroa'], expEs: 'Nombre propio aceptado: metano.', expEus: 'Izen propio onartua: metanoa.' },
+      { fam: 'hidruros', level: 1, f: 'SiH4', fHtml: 'SiH<sub>4</sub>', ox: [{ s: 'Si', u: '+4' }, { s: 'H', u: '-1' }], es: ['silano', 'tetrahidruro de silicio'], eus: ['silanoa', 'silizio tetrahidruroa'], expEs: 'Compuesto de silicio e hidrógeno: silano.', expEus: 'Silizio eta hidrogeno konposatua: silanoa.' },
+      { fam: 'hidruros', level: 1, f: 'HF', fHtml: 'HF', ox: [{ s: 'H', u: '+1' }, { s: 'F', u: '-1' }], es: ['fluoruro de hidrógeno', 'ácido fluorhídrico'], eus: ['hidrogeno fluoruroa', 'azido fluorhidrikoa'], expEs: 'Hidrácido: fluoruro de hidrógeno / ácido fluorhídrico.', expEus: 'Hidrazidoa: hidrogeno fluoruroa / azido fluorhidrikoa.' },
+      { fam: 'hidruros', level: 1, f: 'HCl', fHtml: 'HCl', ox: [{ s: 'H', u: '+1' }, { s: 'Cl', u: '-1' }], es: ['cloruro de hidrógeno', 'ácido clorhídrico'], eus: ['hidrogeno kloruroa', 'azido klorhidrikoa'], expEs: 'Hidrácido: cloruro de hidrógeno / ácido clorhídrico.', expEus: 'Hidrazidoa: hidrogeno kloruroa / azido klorhidrikoa.' },
+      { fam: 'hidruros', level: 1, f: 'HBr', fHtml: 'HBr', ox: [{ s: 'H', u: '+1' }, { s: 'Br', u: '-1' }], es: ['bromuro de hidrógeno', 'ácido bromhídrico'], eus: ['hidrogeno bromuroa', 'azido bromhidrikoa'], expEs: 'Hidrácido: bromuro de hidrógeno / ácido bromhídrico.', expEus: 'Hidrazidoa: hidrogeno bromuroa / azido bromhidrikoa.' },
+      { fam: 'hidruros', level: 1, f: 'HI', fHtml: 'HI', ox: [{ s: 'H', u: '+1' }, { s: 'I', u: '-1' }], es: ['yoduro de hidrógeno', 'ácido yodhídrico'], eus: ['hidrogeno ioduroa', 'azido iodhidrikoa'], expEs: 'Hidrácido: yoduro de hidrógeno / ácido yodhídrico.', expEus: 'Hidrazidoa: hidrogeno ioduroa / azido iodhidrikoa.' },
+      { fam: 'hidruros', level: 1, f: 'H2S', fHtml: 'H<sub>2</sub>S', ox: [{ s: 'H', u: '+1' }, { s: 'S', u: '-2' }], es: ['sulfuro de hidrógeno', 'ácido sulfhídrico', 'sulfuro de dihidrógeno'], eus: ['hidrogeno sulfuroa', 'azido sulfhidrikoa', 'dihidrogeno sulfuroa'], expEs: 'Hidrácido: sulfuro de hidrógeno / ácido sulfhídrico.', expEus: 'Hidrazidoa: hidrogeno sulfuroa / azido sulfhidrikoa.' },
+      { fam: 'hidruros', level: 1, f: 'H2Se', fHtml: 'H<sub>2</sub>Se', ox: [{ s: 'H', u: '+1' }, { s: 'Se', u: '-2' }], es: ['seleniuro de hidrógeno', 'ácido selenhídrico', 'seleniuro de dihidrógeno'], eus: ['hidrogeno seleniuroa', 'azido selenhidrikoa', 'dihidrogeno seleniuroa'], expEs: 'Hidrácido: seleniuro de hidrógeno / ácido selenhídrico.', expEus: 'Hidrazidoa: hidrogeno seleniuroa / azido selenhidrikoa.' },
+      { fam: 'hidruros', level: 1, f: 'H2Te', fHtml: 'H<sub>2</sub>Te', ox: [{ s: 'H', u: '+1' }, { s: 'Te', u: '-2' }], es: ['telururo de hidrógeno', 'ácido telurhídrico', 'telururo de dihidrógeno'], eus: ['hidrogeno telururoa', 'azido telurhidrikoa', 'dihidrogeno telururoa'], expEs: 'Hidrácido: telururo de hidrógeno / ácido telurhídrico.', expEus: 'Hidrazidoa: hidrogeno telururoa / azido telurhidrikoa.' },
+
+      // ==================== PERÓXIDOS (Nivel 1) ====================
+      { fam: 'peroxidos', level: 1, f: 'H2O2', fHtml: 'H<sub>2</sub>O<sub>2</sub>', ox: [{ s: 'H', u: '+1' }, { s: 'O', u: '-1' }], es: ['peróxido de hidrógeno', 'agua oxigenada', 'dióxido de dihidrógeno'], eus: ['hidrogeno peroxidoa', 'ur oxigenatua', 'dihidrogeno dioxidoa'], expEs: 'Grupo peroxo (O2)2-; no se simplifica.', expEus: 'Peroxo taldea (O2)2-; ez da sinplifikatzen.' },
+      { fam: 'peroxidos', level: 1, f: 'Li2O2', fHtml: 'Li<sub>2</sub>O<sub>2</sub>', ox: [{ s: 'Li', u: '+1' }, { s: 'O', u: '-1' }], es: ['peróxido de litio', 'dióxido de dilitio'], eus: ['litio peroxidoa', 'dilitio dioxidoa'], expEs: 'Li +1 y grupo peroxo (O2)2-; no se simplifica.', expEus: 'Li +1 eta peroxo taldea (O2)2-; ez da sinplifikatzen.' },
+      { fam: 'peroxidos', level: 1, f: 'Na2O2', fHtml: 'Na<sub>2</sub>O<sub>2</sub>', ox: [{ s: 'Na', u: '+1' }, { s: 'O', u: '-1' }], es: ['peróxido de sodio', 'dióxido de disodio'], eus: ['sodio peroxidoa', 'disodio dioxidoa'], expEs: 'Na +1 y grupo peroxo (O2)2-; no se simplifica.', expEus: 'Na +1 eta peroxo taldea (O2)2-; ez da sinplifikatzen.' },
+      { fam: 'peroxidos', level: 1, f: 'K2O2', fHtml: 'K<sub>2</sub>O<sub>2</sub>', ox: [{ s: 'K', u: '+1' }, { s: 'O', u: '-1' }], es: ['peróxido de potasio', 'dióxido de dipotasio'], eus: ['potasio peroxidoa', 'dipotasio dioxidoa'], expEs: 'K +1 y grupo peroxo (O2)2-; no se simplifica.', expEus: 'K +1 eta peroxo taldea (O2)2-; ez da sinplifikatzen.' },
+      { fam: 'peroxidos', level: 1, f: 'CaO2', fHtml: 'CaO<sub>2</sub>', ox: [{ s: 'Ca', u: '+2' }, { s: 'O', u: '-1' }], es: ['peróxido de calcio', 'dióxido de calcio'], eus: ['kaltzio peroxidoa', 'kaltzio dioxidoa'], expEs: 'Ca +2 y grupo peroxo (O2)2-.', expEus: 'Ca +2 eta peroxo taldea (O2)2-.' },
+      { fam: 'peroxidos', level: 1, f: 'BaO2', fHtml: 'BaO<sub>2</sub>', ox: [{ s: 'Ba', u: '+2' }, { s: 'O', u: '-1' }], es: ['peróxido de bario', 'dióxido de bario'], eus: ['bario peroxidoa', 'bario dioxidoa'], expEs: 'Ba +2 y grupo peroxo (O2)2-.', expEus: 'Ba +2 eta peroxo taldea (O2)2-.' },
+      { fam: 'peroxidos', level: 1, f: 'SrO2', fHtml: 'SrO<sub>2</sub>', ox: [{ s: 'Sr', u: '+2' }, { s: 'O', u: '-1' }], es: ['peróxido de estroncio', 'dióxido de estroncio'], eus: ['estrontzio peroxidoa', 'estrontzio dioxidoa'], expEs: 'Sr +2 y grupo peroxo (O2)2-.', expEus: 'Sr +2 eta peroxo taldea (O2)2-.' },
+
+      // ==================== HIDRÓXIDOS (Nivel 1) ====================
+      { fam: 'hidroxidos', level: 1, f: 'LiOH', fHtml: 'LiOH', ox: [{ s: 'Li', u: '+1' }, { s: 'O', u: '-2' }], es: ['hidróxido de litio'], eus: ['litio hidroxidoa'], expEs: 'Li +1 y OH- (-1).', expEus: 'Li +1 eta OH- (-1).' },
+      { fam: 'hidroxidos', level: 1, f: 'NaOH', fHtml: 'NaOH', ox: [{ s: 'Na', u: '+1' }, { s: 'O', u: '-2' }], es: ['hidróxido de sodio'], eus: ['sodio hidroxidoa'], expEs: 'Na +1 y OH- (-1).', expEus: 'Na +1 eta OH- (-1).' },
+      { fam: 'hidroxidos', level: 1, f: 'KOH', fHtml: 'KOH', ox: [{ s: 'K', u: '+1' }, { s: 'O', u: '-2' }], es: ['hidróxido de potasio'], eus: ['potasio hidroxidoa'], expEs: 'K +1 y OH- (-1).', expEus: 'K +1 eta OH- (-1).' },
+      { fam: 'hidroxidos', level: 1, f: 'Mg(OH)2', fHtml: 'Mg(OH)<sub>2</sub>', ox: [{ s: 'Mg', u: '+2' }, { s: 'O', u: '-2' }], es: ['hidróxido de magnesio', 'dihidróxido de magnesio'], eus: ['magnesio hidroxidoa', 'magnesio dihidroxidoa'], expEs: 'Mg +2 con 2 grupos OH-.', expEus: 'Mg +2, 2 OH- talderekin.' },
+      { fam: 'hidroxidos', level: 1, f: 'Ca(OH)2', fHtml: 'Ca(OH)<sub>2</sub>', ox: [{ s: 'Ca', u: '+2' }, { s: 'O', u: '-2' }], es: ['hidróxido de calcio', 'dihidróxido de calcio'], eus: ['kaltzio hidroxidoa', 'kaltzio dihidroxidoa'], expEs: 'Ca +2 con 2 grupos OH-.', expEus: 'Ca +2, 2 OH- talderekin.' },
+      { fam: 'hidroxidos', level: 1, f: 'Ba(OH)2', fHtml: 'Ba(OH)<sub>2</sub>', ox: [{ s: 'Ba', u: '+2' }, { s: 'O', u: '-2' }], es: ['hidróxido de bario', 'dihidróxido de bario'], eus: ['bario hidroxidoa', 'bario dihidroxidoa'], expEs: 'Ba +2 con 2 grupos OH-.', expEus: 'Ba +2, 2 OH- talderekin.' },
+      { fam: 'hidroxidos', level: 1, f: 'Zn(OH)2', fHtml: 'Zn(OH)<sub>2</sub>', ox: [{ s: 'Zn', u: '+2' }, { s: 'O', u: '-2' }], es: ['hidróxido de cinc', 'hidróxido de zinc', 'dihidróxido de cinc'], eus: ['zink hidroxidoa', 'zink dihidroxidoa'], expEs: 'Zn +2 con 2 grupos OH-.', expEus: 'Zn +2, 2 OH- talderekin.' },
+      { fam: 'hidroxidos', level: 1, f: 'Al(OH)3', fHtml: 'Al(OH)<sub>3</sub>', ox: [{ s: 'Al', u: '+3' }, { s: 'O', u: '-2' }], es: ['hidróxido de aluminio', 'trihidróxido de aluminio'], eus: ['aluminio hidroxidoa', 'aluminio trihidroxidoa'], expEs: 'Al +3 con 3 grupos OH-.', expEus: 'Al +3, 3 OH- talderekin.' },
+      { fam: 'hidroxidos', level: 1, f: 'Fe(OH)2', fHtml: 'Fe(OH)<sub>2</sub>', ox: [{ s: 'Fe', u: '+2' }, { s: 'O', u: '-2' }], es: ['hidróxido de hierro(II)', 'dihidróxido de hierro'], eus: ['burdina(II) hidroxidoa', 'burdina dihidroxidoa'], expEs: 'Fe +2 con 2 grupos OH-.', expEus: 'Fe +2, 2 OH- talderekin.' },
+      { fam: 'hidroxidos', level: 1, f: 'Fe(OH)3', fHtml: 'Fe(OH)<sub>3</sub>', ox: [{ s: 'Fe', u: '+3' }, { s: 'O', u: '-2' }], es: ['hidróxido de hierro(III)', 'trihidróxido de hierro'], eus: ['burdina(III) hidroxidoa', 'burdina trihidroxidoa'], expEs: 'Fe +3 con 3 grupos OH-.', expEus: 'Fe +3, 3 OH- talderekin.' },
+      { fam: 'hidroxidos', level: 1, f: 'Cu(OH)2', fHtml: 'Cu(OH)<sub>2</sub>', ox: [{ s: 'Cu', u: '+2' }, { s: 'O', u: '-2' }], es: ['hidróxido de cobre(II)', 'dihidróxido de cobre'], eus: ['kobre(II) hidroxidoa', 'kobre dihidroxidoa'], expEs: 'Cu +2 con 2 grupos OH-.', expEus: 'Cu +2, 2 OH- talderekin.' },
+
+      // ==================== SALES BINARIAS (Nivel 1) ====================
+      { fam: 'sales_binarias', level: 1, f: 'NaCl', fHtml: 'NaCl', ox: [{ s: 'Na', u: '+1' }, { s: 'Cl', u: '-1' }], es: ['cloruro de sodio'], eus: ['sodio kloruroa'], expEs: 'Na +1 y Cl -1.', expEus: 'Na +1 eta Cl -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'KCl', fHtml: 'KCl', ox: [{ s: 'K', u: '+1' }, { s: 'Cl', u: '-1' }], es: ['cloruro de potasio'], eus: ['potasio kloruroa'], expEs: 'K +1 y Cl -1.', expEus: 'K +1 eta Cl -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'AgCl', fHtml: 'AgCl', ox: [{ s: 'Ag', u: '+1' }, { s: 'Cl', u: '-1' }], es: ['cloruro de plata'], eus: ['zilar kloruroa'], expEs: 'Ag +1 y Cl -1.', expEus: 'Ag +1 eta Cl -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'AgBr', fHtml: 'AgBr', ox: [{ s: 'Ag', u: '+1' }, { s: 'Br', u: '-1' }], es: ['bromuro de plata'], eus: ['zilar bromuroa'], expEs: 'Ag +1 y Br -1.', expEus: 'Ag +1 eta Br -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'AgI', fHtml: 'AgI', ox: [{ s: 'Ag', u: '+1' }, { s: 'I', u: '-1' }], es: ['yoduro de plata'], eus: ['zilar ioduroa'], expEs: 'Ag +1 y I -1.', expEus: 'Ag +1 eta I -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'CaF2', fHtml: 'CaF<sub>2</sub>', ox: [{ s: 'Ca', u: '+2' }, { s: 'F', u: '-1' }], es: ['fluoruro de calcio', 'difluoruro de calcio'], eus: ['kaltzio fluoruroa', 'kaltzio difluoruroa'], expEs: 'Ca +2 y F -1.', expEus: 'Ca +2 eta F -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'MgCl2', fHtml: 'MgCl<sub>2</sub>', ox: [{ s: 'Mg', u: '+2' }, { s: 'Cl', u: '-1' }], es: ['cloruro de magnesio', 'dicloruro de magnesio'], eus: ['magnesio kloruroa', 'magnesio dikloruroa'], expEs: 'Mg +2 y Cl -1.', expEus: 'Mg +2 eta Cl -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'ZnS', fHtml: 'ZnS', ox: [{ s: 'Zn', u: '+2' }, { s: 'S', u: '-2' }], es: ['sulfuro de cinc', 'sulfuro de zinc', 'monosulfuro de cinc'], eus: ['zink sulfuroa', 'zink monosulfuroa'], expEs: 'Zn +2 y S -2.', expEus: 'Zn +2 eta S -2.' },
+      { fam: 'sales_binarias', level: 1, f: 'FeCl2', fHtml: 'FeCl<sub>2</sub>', ox: [{ s: 'Fe', u: '+2' }, { s: 'Cl', u: '-1' }], es: ['cloruro de hierro(II)', 'dicloruro de hierro'], eus: ['burdina(II) kloruroa', 'burdina dikloruroa'], expEs: 'Fe +2 y Cl -1.', expEus: 'Fe +2 eta Cl -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'FeCl3', fHtml: 'FeCl<sub>3</sub>', ox: [{ s: 'Fe', u: '+3' }, { s: 'Cl', u: '-1' }], es: ['cloruro de hierro(III)', 'tricloruro de hierro'], eus: ['burdina(III) kloruroa', 'burdina trikloruroa'], expEs: 'Fe +3 y Cl -1.', expEus: 'Fe +3 eta Cl -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'Fe2S3', fHtml: 'Fe<sub>2</sub>S<sub>3</sub>', ox: [{ s: 'Fe', u: '+3' }, { s: 'S', u: '-2' }], es: ['sulfuro de hierro(III)', 'trisulfuro de dihierro'], eus: ['burdina(III) sulfuroa', 'diburdina trisulfuroa'], expEs: 'Fe +3 y S -2.', expEus: 'Fe +3 eta S -2.' },
+      { fam: 'sales_binarias', level: 1, f: 'CuBr', fHtml: 'CuBr', ox: [{ s: 'Cu', u: '+1' }, { s: 'Br', u: '-1' }], es: ['bromuro de cobre(I)', 'monobromuro de cobre'], eus: ['kobre(I) bromuroa', 'kobre monobromuroa'], expEs: 'Cu +1 y Br -1.', expEus: 'Cu +1 eta Br -1.' },
+      { fam: 'sales_binarias', level: 1, f: 'CuS', fHtml: 'CuS', ox: [{ s: 'Cu', u: '+2' }, { s: 'S', u: '-2' }], es: ['sulfuro de cobre(II)', 'monosulfuro de cobre'], eus: ['kobre(II) sulfuroa', 'kobre monosulfuroa'], expEs: 'Cu +2 y S -2.', expEus: 'Cu +2 eta S -2.' },
+      { fam: 'sales_binarias', level: 1, f: 'Al2S3', fHtml: 'Al<sub>2</sub>S<sub>3</sub>', ox: [{ s: 'Al', u: '+3' }, { s: 'S', u: '-2' }], es: ['sulfuro de aluminio', 'trisulfuro de dialuminio'], eus: ['aluminio sulfuroa', 'dialuminio trisulfuroa'], expEs: 'Al +3 y S -2.', expEus: 'Al +3 eta S -2.' },
+      { fam: 'sales_binarias', level: 1, f: 'PbI2', fHtml: 'PbI<sub>2</sub>', ox: [{ s: 'Pb', u: '+2' }, { s: 'I', u: '-1' }], es: ['yoduro de plomo(II)', 'diyoduro de plomo'], eus: ['berun(II) ioduroa', 'berun diioduroa'], expEs: 'Pb +2 y I -1.', expEus: 'Pb +2 eta I -1.' },
+
+      // ==================== OXÁCIDOS (Nivel 2) ====================
+      { fam: 'oxacidos', level: 2, f: 'HClO', fHtml: 'HClO', ox: [{ s: 'Cl', u: '+1' }, { s: 'O', u: '-2' }], es: ['ácido hipocloroso'], eus: ['azido hipoklorosoa'], expEs: 'Cl +1 (hipo-...-oso).', expEus: 'Cl +1 (hipo-...-oso).' },
+      { fam: 'oxacidos', level: 2, f: 'HClO2', fHtml: 'HClO<sub>2</sub>', ox: [{ s: 'Cl', u: '+3' }, { s: 'O', u: '-2' }], es: ['ácido cloroso'], eus: ['azido klorosoa'], expEs: 'Cl +3 (-oso).', expEus: 'Cl +3 (-oso).' },
+      { fam: 'oxacidos', level: 2, f: 'HClO3', fHtml: 'HClO<sub>3</sub>', ox: [{ s: 'Cl', u: '+5' }, { s: 'O', u: '-2' }], es: ['ácido clórico'], eus: ['azido klorikoa'], expEs: 'Cl +5 (-ico).', expEus: 'Cl +5 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'HClO4', fHtml: 'HClO<sub>4</sub>', ox: [{ s: 'Cl', u: '+7' }, { s: 'O', u: '-2' }], es: ['ácido perclórico'], eus: ['azido perklorikoa'], expEs: 'Cl +7 (per-...-ico).', expEus: 'Cl +7 (per-...-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'HBrO3', fHtml: 'HBrO<sub>3</sub>', ox: [{ s: 'Br', u: '+5' }, { s: 'O', u: '-2' }], es: ['ácido brómico'], eus: ['azido bromikoa'], expEs: 'Br +5 (-ico).', expEus: 'Br +5 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'HIO3', fHtml: 'HIO<sub>3</sub>', ox: [{ s: 'I', u: '+5' }, { s: 'O', u: '-2' }], es: ['ácido yódico'], eus: ['azido iodikoa'], expEs: 'I +5 (-ico).', expEus: 'I +5 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'H2SO3', fHtml: 'H<sub>2</sub>SO<sub>3</sub>', ox: [{ s: 'S', u: '+4' }, { s: 'O', u: '-2' }], es: ['ácido sulfuroso'], eus: ['azido sulfurosoa'], expEs: 'S +4 (-oso).', expEus: 'S +4 (-oso).' },
+      { fam: 'oxacidos', level: 2, f: 'H2SO4', fHtml: 'H<sub>2</sub>SO<sub>4</sub>', ox: [{ s: 'S', u: '+6' }, { s: 'O', u: '-2' }], es: ['ácido sulfúrico'], eus: ['azido sulfurikoa'], expEs: 'S +6 (-ico).', expEus: 'S +6 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'HNO2', fHtml: 'HNO<sub>2</sub>', ox: [{ s: 'N', u: '+3' }, { s: 'O', u: '-2' }], es: ['ácido nitroso'], eus: ['azido nitrosoa'], expEs: 'N +3 (-oso).', expEus: 'N +3 (-oso).' },
+      { fam: 'oxacidos', level: 2, f: 'HNO3', fHtml: 'HNO<sub>3</sub>', ox: [{ s: 'N', u: '+5' }, { s: 'O', u: '-2' }], es: ['ácido nítrico'], eus: ['azido nitrikoa'], expEs: 'N +5 (-ico).', expEus: 'N +5 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'H3PO3', fHtml: 'H<sub>3</sub>PO<sub>3</sub>', ox: [{ s: 'P', u: '+3' }, { s: 'O', u: '-2' }], es: ['ácido fosforoso', 'ácido ortofosforoso'], eus: ['azido fosforosoa', 'azido ortofosforosoa'], expEs: 'P +3 (-oso).', expEus: 'P +3 (-oso).' },
+      { fam: 'oxacidos', level: 2, f: 'H3PO4', fHtml: 'H<sub>3</sub>PO<sub>4</sub>', ox: [{ s: 'P', u: '+5' }, { s: 'O', u: '-2' }], es: ['ácido fosfórico', 'ácido ortofosfórico'], eus: ['azido fosforikoa', 'azido ortofosforikoa'], expEs: 'P +5 (-ico).', expEus: 'P +5 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'H2CO3', fHtml: 'H<sub>2</sub>CO<sub>3</sub>', ox: [{ s: 'C', u: '+4' }, { s: 'O', u: '-2' }], es: ['ácido carbónico'], eus: ['azido karbonikoa'], expEs: 'C +4 (-ico).', expEus: 'C +4 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'H2CrO4', fHtml: 'H<sub>2</sub>CrO<sub>4</sub>', ox: [{ s: 'Cr', u: '+6' }, { s: 'O', u: '-2' }], es: ['ácido crómico'], eus: ['azido kromikoa'], expEs: 'Cr +6 (-ico).', expEus: 'Cr +6 (-ico).' },
+      { fam: 'oxacidos', level: 2, f: 'H2Cr2O7', fHtml: 'H<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>', ox: [{ s: 'Cr', u: '+6' }, { s: 'O', u: '-2' }], es: ['ácido dicrómico'], eus: ['azido dikromikoa'], expEs: 'Cr +6 en anión dicromato (Cr2O7)2-.', expEus: 'Cr +6, (Cr2O7)2- dikromato anioian.' },
+      { fam: 'oxacidos', level: 2, f: 'HMnO4', fHtml: 'HMnO<sub>4</sub>', ox: [{ s: 'Mn', u: '+7' }, { s: 'O', u: '-2' }], es: ['ácido permangánico'], eus: ['azido permanganikoa'], expEs: 'Mn +7 (per-...-ico).', expEus: 'Mn +7 (per-...-ico).' },
+
+      // ==================== OXISALES (Nivel 2) ====================
+      { fam: 'oxisales', level: 2, f: 'NaClO', fHtml: 'NaClO', ox: [{ s: 'Na', u: '+1' }, { s: 'Cl', u: '+1' }], es: ['hipoclorito de sodio'], eus: ['sodio hipokloritoa'], expEs: 'Anión ClO- (de HClO) con Na+.', expEus: 'ClO- anioia (HClO-tik) Na+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'KClO', fHtml: 'KClO', ox: [{ s: 'K', u: '+1' }, { s: 'Cl', u: '+1' }], es: ['hipoclorito de potasio'], eus: ['potasio hipokloritoa'], expEs: 'Anión ClO- (de HClO) con K+.', expEus: 'ClO- anioia (HClO-tik) K+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'KClO3', fHtml: 'KClO<sub>3</sub>', ox: [{ s: 'K', u: '+1' }, { s: 'Cl', u: '+5' }], es: ['clorato de potasio'], eus: ['potasio kloratoa'], expEs: 'Anión ClO3- (de HClO3) con K+.', expEus: 'ClO3- anioia (HClO3-tik) K+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'NaClO4', fHtml: 'NaClO<sub>4</sub>', ox: [{ s: 'Na', u: '+1' }, { s: 'Cl', u: '+7' }], es: ['perclorato de sodio'], eus: ['sodio perkloratoa'], expEs: 'Anión ClO4- (de HClO4) con Na+.', expEus: 'ClO4- anioia (HClO4-tik) Na+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'Na2SO3', fHtml: 'Na<sub>2</sub>SO<sub>3</sub>', ox: [{ s: 'Na', u: '+1' }, { s: 'S', u: '+4' }], es: ['sulfito de sodio'], eus: ['sodio sulfitoa'], expEs: 'Anión SO3(2-) (de H2SO3) con dos Na+.', expEus: 'SO3(2-) anioia (H2SO3-tik) bi Na+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'Na2SO4', fHtml: 'Na<sub>2</sub>SO<sub>4</sub>', ox: [{ s: 'Na', u: '+1' }, { s: 'S', u: '+6' }], es: ['sulfato de sodio'], eus: ['sodio sulfatoa'], expEs: 'Anión SO4(2-) (de H2SO4) con dos Na+.', expEus: 'SO4(2-) anioia (H2SO4-tik) bi Na+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'CaSO4', fHtml: 'CaSO<sub>4</sub>', ox: [{ s: 'Ca', u: '+2' }, { s: 'S', u: '+6' }], es: ['sulfato de calcio'], eus: ['kaltzio sulfatoa'], expEs: 'Anión SO4(2-) (de H2SO4) con Ca2+.', expEus: 'SO4(2-) anioia (H2SO4-tik) Ca2+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'FeSO4', fHtml: 'FeSO<sub>4</sub>', ox: [{ s: 'Fe', u: '+2' }, { s: 'S', u: '+6' }], es: ['sulfato de hierro(II)'], eus: ['burdina(II) sulfatoa'], expEs: 'Anión SO4(2-) (de H2SO4) con Fe2+.', expEus: 'SO4(2-) anioia (H2SO4-tik) Fe2+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'Fe2(SO4)3', fHtml: 'Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>', ox: [{ s: 'Fe', u: '+3' }, { s: 'S', u: '+6' }], es: ['sulfato de hierro(III)'], eus: ['burdina(III) sulfatoa'], expEs: 'Anión SO4(2-) (de H2SO4) con Fe3+.', expEus: 'SO4(2-) anioia (H2SO4-tik) Fe3+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'KNO3', fHtml: 'KNO<sub>3</sub>', ox: [{ s: 'K', u: '+1' }, { s: 'N', u: '+5' }], es: ['nitrato de potasio'], eus: ['potasio nitratoa'], expEs: 'Anión NO3- (de HNO3) con K+.', expEus: 'NO3- anioia (HNO3-tik) K+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'Cu(NO3)2', fHtml: 'Cu(NO<sub>3</sub>)<sub>2</sub>', ox: [{ s: 'Cu', u: '+2' }, { s: 'N', u: '+5' }], es: ['nitrato de cobre(II)'], eus: ['kobre(II) nitratoa'], expEs: 'Anión NO3- (de HNO3) con Cu2+.', expEus: 'NO3- anioia (HNO3-tik) Cu2+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'NaNO2', fHtml: 'NaNO<sub>2</sub>', ox: [{ s: 'Na', u: '+1' }, { s: 'N', u: '+3' }], es: ['nitrito de sodio'], eus: ['sodio nitritoa'], expEs: 'Anión NO2- (de HNO2) con Na+.', expEus: 'NO2- anioia (HNO2-tik) Na+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'Na2CO3', fHtml: 'Na<sub>2</sub>CO<sub>3</sub>', ox: [{ s: 'Na', u: '+1' }, { s: 'C', u: '+4' }], es: ['carbonato de sodio'], eus: ['sodio karbonatoa'], expEs: 'Anión CO3(2-) (de H2CO3) con dos Na+.', expEus: 'CO3(2-) anioia (H2CO3-tik) bi Na+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'CaCO3', fHtml: 'CaCO<sub>3</sub>', ox: [{ s: 'Ca', u: '+2' }, { s: 'C', u: '+4' }], es: ['carbonato de calcio'], eus: ['kaltzio karbonatoa'], expEs: 'Anión CO3(2-) (de H2CO3) con Ca2+.', expEus: 'CO3(2-) anioia (H2CO3-tik) Ca2+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'FePO4', fHtml: 'FePO<sub>4</sub>', ox: [{ s: 'Fe', u: '+3' }, { s: 'P', u: '+5' }], es: ['fosfato de hierro(III)'], eus: ['burdina(III) fosfatoa'], expEs: 'Anión PO4(3-) (de H3PO4) con Fe3+.', expEus: 'PO4(3-) anioia (H3PO4-tik) Fe3+-ekin.' },
+      { fam: 'oxisales', level: 2, f: 'KMnO4', fHtml: 'KMnO<sub>4</sub>', ox: [{ s: 'K', u: '+1' }, { s: 'Mn', u: '+7' }], es: ['permanganato de potasio'], eus: ['potasio permanganatoa'], expEs: 'Anión MnO4- (de HMnO4) con K+.', expEus: 'MnO4- anioia (HMnO4-tik) K+-ekin.' }
+    ];
+
+    const THEORY_DATA = [
+      { key: 'oxidos', es: 'Combinación de un elemento con oxígeno (O²⁻). Si el elemento tiene varios estados de oxidación, indica el número romano entre paréntesis o usa prefijos multiplicadores.', eus: 'Elementu bat oxigenoarekin (O²⁻) elkartzean sortzen dira. Hainbat oxidazio-egoera baditu, erabili zenbaki erromatarra parentesi artean edo aurrizki biderkatzaileak.' },
+      { key: 'hidruros', es: 'Incluye hidruros metálicos (H⁻¹), hidruros no metálicos (NH₃, CH₄, PH₃...) e hidrácidos (H⁺ + halógeno/anfígeno: en disolución acuosa terminan en -hídrico).', eus: 'Hidruro metalikoak (H⁻¹), hidruro ez-metalikoak (NH₃, CH₄, PH₃...) eta hidrazidoak (H⁺ + halogeno/anfigenoa: ur-disoluzioan -hidriko amaiera) hartzen ditu.' },
+      { key: 'peroxidos', es: 'Contienen el grupo peroxo (O₂²⁻, cada oxígeno con -1). ¡Nunca se simplifica el subíndice 2 del oxígeno! Ej.: H₂O₂, Na₂O₂, BaO₂.', eus: 'Peroxo taldea (O₂²⁻) dute (oxigeno bakoitza -1). Ez da inoiz oxigenoaren 2 azpiindizea sinplifikatzen! Adib.: H₂O₂, Na₂O₂, BaO₂.' },
+      { key: 'hidroxidos', es: 'Metal + grupo hidróxido (OH⁻). Si hay más de un OH⁻, es obligatorio usar paréntesis: Ca(OH)₂, Fe(OH)₃.', eus: 'Metala + hidroxido taldea (OH⁻). OH⁻ bat baino gehiago badago, parentesiak erabili behar dira: Ca(OH)₂, Fe(OH)₃.' },
+      { key: 'sales_binarias', es: 'Metal + no metal (sin oxígeno). El elemento más electronegativo lleva la terminación -uro: NaCl, Fe₂S₃.', eus: 'Metala + ez-metala (oxigenorik gabe). Elementu elektronegatiboenak -uro amaiera darama: NaCl, Fe₂S₃.' },
+      { key: 'oxacidos', es: '(Nivel 2) HₐXᵦO꜀. Terminaciones según el estado de oxidación del átomo central: hipo-...-oso, -oso, -ico, per-...-ico.', eus: '(2. maila) HₐXᵦO꜀. Atomo zentralaren oxidazio-egoeraren arabera: hipo-...-oso, -oso, -iko, per-...-iko.' },
+      { key: 'oxisales', es: '(Nivel 2) Derivan de sustituir los H⁺ de un oxácido por un catión metálico. El sufijo -oso pasa a -ito y el -ico pasa a -ato.', eus: '(2. maila) Oxazido bateko H⁺ katioi metaliko batekin ordezkatzean sortzen dira. -oso atzizkia -ito bihurtzen da eta -iko atzizkia -ato.' }
+    ];
+
+    const OX_FREQ = [
+      { esG: 'Alcalinos + Ag', eusG: 'Alkalinoak + Ag', elems: 'Li, Na, K, Rb, Cs, Ag', ox: '+1' },
+      { esG: 'Alcalinotérreos + Zn, Cd', eusG: 'Alkalinoterreoak + Zn, Cd', elems: 'Be, Mg, Ca, Sr, Ba, Ra, Zn, Cd', ox: '+2' },
+      { esG: 'Aluminio y Boro', eusG: 'Aluminioa eta Boroa', elems: 'Al, B', ox: '+3' },
+      { esG: 'Hierro, Cobalto, Níquel', eusG: 'Burdina, Kobaltoa, Nikela', elems: 'Fe, Co, Ni', ox: '+2, +3' },
+      { esG: 'Cobre, Mercurio', eusG: 'Kobrea, Merkurioa', elems: 'Cu, Hg', ox: '+1, +2' },
+      { esG: 'Estaño, Plomo, Platino', eusG: 'Eztainua, Beruna, Platinoa', elems: 'Sn, Pb, Pt', ox: '+2, +4' },
+      { esG: 'Hidrógeno', eusG: 'Hidrogenoa', elems: 'H', ox: '+1 (// -1 hidruros/hidruroetan)' },
+      { esG: 'Oxígeno', eusG: 'Oxigenoa', elems: 'O', ox: '-2 (// -1 peróxidos/peroxidoetan)' },
+      { esG: 'Halógenos (Cl, Br, I)', eusG: 'Halogenoak (Cl, Br, I)', elems: 'Cl, Br, I', ox: '-1 // +1, +3, +5, +7' },
+      { esG: 'Anfígenos (S, Se, Te)', eusG: 'Anfigenoak (S, Se, Te)', elems: 'S, Se, Te', ox: '-2 // +2, +4, +6' },
+      { esG: 'Nitrogenoideos (N, P)', eusG: 'Nitrogenoideak (N, P)', elems: 'N, P', ox: '-3 // +3, +5' },
+      { esG: 'Carbono', eusG: 'Karbonoa', elems: 'C', ox: '-4 // +2, +4' }
+    ];
+
+    const OX_NONMETALS = [
+      { es: 'Hidrógeno', eus: 'Hidrogenoa', sym: 'H', ox: '1+ // 1- (hidruros / hidruroetan)' },
+      { es: 'Flúor', eus: 'Fluorra', sym: 'F', ox: '-1' },
+      { es: 'Cloro', eus: 'Kloroa', sym: 'Cl', ox: '+1, 3, 5, 7 // -1' },
+      { es: 'Bromo', eus: 'Bromoa', sym: 'Br', ox: '+1, 3, 5, 7 // -1' },
+      { es: 'Iodo', eus: 'Iodoa', sym: 'I', ox: '+1, 3, 5, 7 // -1' },
+      { es: 'Oxígeno', eus: 'Oxigenoa', sym: 'O', ox: '-2 // -1 (peróxidos / peroxidoetan)' },
+      { es: 'Azufre', eus: 'Sufrea', sym: 'S', ox: '+2, 4, 6 // -2' },
+      { es: 'Selenio', eus: 'Selenioa', sym: 'Se', ox: '+2, 4, 6 // -2' },
+      { es: 'Teluro', eus: 'Teluroa', sym: 'Te', ox: '+2, 4, 6 // -2' },
+      { es: 'Nitrógeno', eus: 'Nitrogenoa', sym: 'N', ox: '+3, 5 // -3' },
+      { es: 'Fósforo', eus: 'Fosforoa', sym: 'P', ox: '+3, 5 // -3' },
+      { es: 'Arsénico', eus: 'Artsenikoa', sym: 'As', ox: '+3, 5 // -3' },
+      { es: 'Antimonio', eus: 'Antimonioa', sym: 'Sb', ox: '+3, 5 // -3' },
+      { es: 'Boro', eus: 'Boroa', sym: 'B', ox: '+3' },
+      { es: 'Carbono', eus: 'Karbonoa', sym: 'C', ox: '-4 // +2, 4' },
+      { es: 'Silicio', eus: 'Silizioa', sym: 'Si', ox: '+2, 4' }
+    ];
+
+    const OX_METALS = [
+      { es: 'Litio', eus: 'Litioa', sym: 'Li', ox: '+1' },
+      { es: 'Sodio', eus: 'Sodioa', sym: 'Na', ox: '+1' },
+      { es: 'Potasio', eus: 'Potasioa', sym: 'K', ox: '+1' },
+      { es: 'Rubidio', eus: 'Rubidioa', sym: 'Rb', ox: '+1' },
+      { es: 'Cesio', eus: 'Zesioa', sym: 'Cs', ox: '+1' },
+      { es: 'Plata', eus: 'Zilarra', sym: 'Ag', ox: '+1' },
+      { es: 'Berilio', eus: 'Berilioa', sym: 'Be', ox: '+2' },
+      { es: 'Magnesio', eus: 'Magnesioa', sym: 'Mg', ox: '+2' },
+      { es: 'Calcio', eus: 'Kaltzioa', sym: 'Ca', ox: '+2' },
+      { es: 'Estroncio', eus: 'Estrontzioa', sym: 'Sr', ox: '+2' },
+      { es: 'Bario', eus: 'Barioa', sym: 'Ba', ox: '+2' },
+      { es: 'Radio', eus: 'Radioa', sym: 'Ra', ox: '+2' },
+      { es: 'Cinc', eus: 'Zinka', sym: 'Zn', ox: '+2' },
+      { es: 'Cadmio', eus: 'Kadmioa', sym: 'Cd', ox: '+2' },
+      { es: 'Aluminio', eus: 'Aluminioa', sym: 'Al', ox: '+3' },
+      { es: 'Cobre', eus: 'Kobrea', sym: 'Cu', ox: '+1, 2' },
+      { es: 'Mercurio', eus: 'Merkurioa', sym: 'Hg', ox: '+1, 2' },
+      { es: 'Oro', eus: 'Urrea', sym: 'Au', ox: '+1, 3' },
+      { es: 'Hierro', eus: 'Burdina', sym: 'Fe', ox: '+2, 3' },
+      { es: 'Cobalto', eus: 'Kobaltoa', sym: 'Co', ox: '+2, 3' },
+      { es: 'Níquel', eus: 'Nikela', sym: 'Ni', ox: '+2, 3' },
+      { es: 'Estaño', eus: 'Eztainua', sym: 'Sn', ox: '+2, 4' },
+      { es: 'Plomo', eus: 'Beruna', sym: 'Pb', ox: '+2, 4' },
+      { es: 'Platino', eus: 'Platinoa', sym: 'Pt', ox: '+2, 4' },
+      { es: 'Cromo', eus: 'Kromoa', sym: 'Cr', ox: '+2, 3, 6' },
+      { es: 'Manganeso', eus: 'Manganesoa', sym: 'Mn', ox: '+2, 3, 4, 6, 7' }
+    ];
+
+    function normalizeText(str) {
+      return str.toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeFormula(str) {
+      return str.replace(/\s+/g, '').toLowerCase();
+    }
+
+    function renderOxBreakdown(comp) {
+      if (!comp.ox || !comp.ox.length) return '';
+      const t = I18N[currentLang];
+      const rows = comp.ox.map(item => {
+        const all = OX_MAP[item.s] || [item.u];
+        const chips = all.map(val => {
+          const isUsed = val === item.u;
+          return `<span class="ox-chip${isUsed ? ' used' : ''}">${val}</span>`;
+        }).join('');
+        return `<div><strong>${item.s}:</strong> ${chips}</div>`;
+      }).join('');
+
+      return `<div class="ox-breakdown">
+        <div class="ox-breakdown-title">${t.oxBreakdownTitle}</div>
+        ${rows}
+      </div>`;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnES').classList.toggle('active', lang === 'es');
+      document.getElementById('btnEUS').classList.toggle('active', lang === 'eus');
+      renderUI();
+    }
+
+    function setLevel(lvl) {
+      currentLevel = lvl;
+      document.getElementById('lvl1Btn').classList.toggle('active', lvl === 1);
+      document.getElementById('lvl2Btn').classList.toggle('active', lvl === 2);
+      if (lvl === 1) {
+        activeFamilies.delete('oxacidos');
+        activeFamilies.delete('oxisales');
+        if (activeFamilies.size === 0) activeFamilies.add('oxidos');
+      } else {
+        Object.keys(I18N.es.families).forEach(f => activeFamilies.add(f));
+      }
+      renderFilters();
+      nextPractice();
+    }
+
+    function setDirection(dir) {
+      currentDir = dir;
+      document.getElementById('dirF2N').classList.toggle('active', dir === 'f2n');
+      document.getElementById('dirN2F').classList.toggle('active', dir === 'n2f');
+      renderPracticeQuestion();
+    }
+
+    function showSection(sec, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + sec).classList.add('active');
+      document.querySelectorAll('.menu-card').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderUI() {
+      const t = I18N[currentLang];
+      document.getElementById('legalNotice').textContent = t.legal;
+      document.getElementById('appTitle').textContent = t.appTitle;
+      document.getElementById('appSubtitle').textContent = t.appSubtitle;
+      document.getElementById('levelLabel').textContent = t.levelLabel;
+      document.getElementById('lvl1Btn').textContent = t.lvl1;
+      document.getElementById('lvl2Btn').textContent = t.lvl2;
+      document.getElementById('navPracticeTitle').textContent = t.navPracticeTitle;
+      document.getElementById('navPracticeDesc').textContent = t.navPracticeDesc;
+      document.getElementById('navExamTitle').textContent = t.navExamTitle;
+      document.getElementById('navExamDesc').textContent = t.navExamDesc;
+      document.getElementById('navTheoryTitle').textContent = t.navTheoryTitle;
+      document.getElementById('navTheoryDesc').textContent = t.navTheoryDesc;
+      document.getElementById('navOxTitle').textContent = t.navOxTitle;
+      document.getElementById('navOxDesc').textContent = t.navOxDesc;
+
+      document.getElementById('practiceTitle').textContent = t.practiceTitle;
+      document.getElementById('dirF2N').textContent = t.dirF2N;
+      document.getElementById('dirN2F').textContent = t.dirN2F;
+      document.getElementById('pAnswer').placeholder = t.placeholder;
+      document.getElementById('pCheckBtn').textContent = t.check;
+      document.getElementById('pNextBtn').textContent = t.next;
+      document.getElementById('pHint').textContent = t.hintText;
+
+      document.getElementById('examTitle').textContent = t.examTitle;
+      document.getElementById('examIntro').textContent = t.examIntro;
+      document.getElementById('startExamBtn').textContent = t.startExam;
+      document.getElementById('restartExamBtn').textContent = t.restartExam;
+      document.getElementById('eAnswer').placeholder = t.placeholder;
+      document.getElementById('eCheckBtn').textContent = t.check;
+      document.getElementById('eNextBtn').textContent = t.next;
+
+      document.getElementById('theoryTitle').textContent = t.theoryTitle;
+      document.getElementById('oxTitle').textContent = t.oxTitle;
+      document.getElementById('oxFreqHeading').textContent = t.oxFreqHeading;
+      document.getElementById('thFreqGroup').textContent = t.thFreqGroup;
+      document.getElementById('thFreqElems').textContent = t.thFreqElems;
+      document.getElementById('thFreqOx').textContent = t.thFreqOx;
+      document.getElementById('oxAllHeading').textContent = t.oxAllHeading;
+      document.getElementById('nonMetalsHeading').textContent = t.nonMetalsHeading;
+      document.getElementById('metalsHeading').textContent = t.metalsHeading;
+      document.getElementById('thNMElem').textContent = t.thElem;
+      document.getElementById('thNMSym').textContent = t.thSym;
+      document.getElementById('thNMOx').textContent = t.thOx;
+      document.getElementById('thMElem').textContent = t.thElem;
+      document.getElementById('thMSym').textContent = t.thSym;
+      document.getElementById('thMOx').textContent = t.thOx;
+
+      renderFilters();
+      renderTheory();
+      renderOxTables();
+      if (currentPractice) renderPracticeQuestion();
+    }
+
+    function renderFilters() {
+      const t = I18N[currentLang];
+      const box = document.getElementById('familyFilters');
+      box.innerHTML = '';
+      const allowed = currentLevel === 1
+        ? ['oxidos', 'hidruros', 'peroxidos', 'hidroxidos', 'sales_binarias']
+        : Object.keys(t.families);
+
+      allowed.forEach(key => {
+        const b = document.createElement('button');
+        b.className = 'chip' + (activeFamilies.has(key) ? ' active' : '');
+        b.textContent = t.families[key];
+        b.onclick = () => {
+          if (activeFamilies.has(key) && activeFamilies.size > 1) {
+            activeFamilies.delete(key);
+          } else {
+            activeFamilies.add(key);
+          }
+          renderFilters();
+          nextPractice();
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function nextPractice() {
+      const pool = COMPOUNDS.filter(c => c.level <= currentLevel && activeFamilies.has(c.fam));
+      currentPractice = pool[Math.floor(Math.random() * pool.length)] || COMPOUNDS[0];
+      document.getElementById('pAnswer').value = '';
+      const fb = document.getElementById('pFeedback');
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+      renderPracticeQuestion();
+    }
+
+    function renderPracticeQuestion() {
+      if (!currentPractice) return;
+      const t = I18N[currentLang];
+      document.getElementById('pFamilyBadge').textContent = t.families[currentPractice.fam];
+      if (currentDir === 'f2n') {
+        document.getElementById('pPromptText').textContent = t.pPromptF2N;
+        document.getElementById('pPromptMain').innerHTML = currentPractice.fHtml;
+      } else {
+        document.getElementById('pPromptText').textContent = t.pPromptN2F;
+        document.getElementById('pPromptMain').textContent = currentPractice[currentLang][0];
+      }
+    }
+
+    function checkPractice() {
+      if (!currentPractice) return;
+      const t = I18N[currentLang];
+      const userVal = document.getElementById('pAnswer').value;
+      if (!userVal.trim()) return;
+
+      let ok = false;
+      if (currentDir === 'f2n') {
+        const norm = normalizeText(userVal);
+        ok = currentPractice[currentLang].some(ans => normalizeText(ans) === norm);
+      } else {
+        ok = normalizeFormula(userVal) === normalizeFormula(currentPractice.f);
+      }
+
+      const fb = document.getElementById('pFeedback');
+      const rightAns = currentDir === 'f2n' ? currentPractice[currentLang][0] : currentPractice.f;
+      const exp = currentLang === 'es' ? currentPractice.expEs : currentPractice.expEus;
+      const oxHtml = ok ? '' : renderOxBreakdown(currentPractice);
+
+      fb.className = 'feedback ' + (ok ? 'correct' : 'incorrect');
+      fb.innerHTML = `<strong>${ok ? t.correct : t.incorrect}</strong>
+        <p>${t.correctAnswerLabel} <strong>${rightAns}</strong></p>
+        <p>${exp}</p>
+        ${oxHtml}`;
+    }
+
+    function renderTheory() {
+      const t = I18N[currentLang];
+      const grid = document.getElementById('theoryGrid');
+      grid.innerHTML = THEORY_DATA.map(item => `
+        <div class="theory-card">
+          <h4>${t.families[item.key]}</h4>
+          <p>${item[currentLang]}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderOxTables() {
+      document.getElementById('oxFreqBody').innerHTML = OX_FREQ.map(r => `
+        <tr>
+          <td><strong>${currentLang === 'es' ? r.esG : r.eusG}</strong></td>
+          <td>${r.elems}</td>
+          <td>${r.ox}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('oxNonMetalsBody').innerHTML = OX_NONMETALS.map(r => `
+        <tr>
+          <td>${r[currentLang]}</td>
+          <td><strong>${r.sym}</strong></td>
+          <td>${r.ox}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('oxMetalsBody').innerHTML = OX_METALS.map(r => `
+        <tr>
+          <td>${r[currentLang]}</td>
+          <td><strong>${r.sym}</strong></td>
+          <td>${r.ox}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Simulacro
+    function startExam() {
+      const pool = COMPOUNDS.filter(c => c.level <= currentLevel);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      examQuestions = shuffled.slice(0, 10).map((c, i) => ({
+        comp: c,
+        dir: i % 2 === 0 ? 'f2n' : 'n2f'
+      }));
+      examIndex = 0;
+      examScore = 0;
+      examStats = {};
+      document.getElementById('examStartBox').style.display = 'none';
+      document.getElementById('examSummaryBox').style.display = 'none';
+      document.getElementById('examPlayBox').style.display = 'block';
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const t = I18N[currentLang];
+      const q = examQuestions[examIndex];
+      document.getElementById('examCounter').textContent = `${t.questionOf} ${examIndex + 1} / ${examQuestions.length}`;
+      document.getElementById('examScoreLive').textContent = `${t.hits}: ${examScore}`;
+      document.getElementById('eFamilyBadge').textContent = t.families[q.comp.fam];
+      if (q.dir === 'f2n') {
+        document.getElementById('ePromptText').textContent = t.pPromptF2N;
+        document.getElementById('ePromptMain').innerHTML = q.comp.fHtml;
+      } else {
+        document.getElementById('ePromptText').textContent = t.pPromptN2F;
+        document.getElementById('ePromptMain').textContent = q.comp[currentLang][0];
+      }
+      document.getElementById('eAnswer').value = '';
+      document.getElementById('eAnswer').disabled = false;
+      document.getElementById('eCheckBtn').style.display = 'inline-block';
+      document.getElementById('eNextBtn').style.display = 'none';
+      const fb = document.getElementById('eFeedback');
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+    }
+
+    function checkExam() {
+      const t = I18N[currentLang];
+      const q = examQuestions[examIndex];
+      const userVal = document.getElementById('eAnswer').value;
+      if (!userVal.trim()) return;
+
+      let ok = false;
+      if (q.dir === 'f2n') {
+        ok = q.comp[currentLang].some(ans => normalizeText(ans) === normalizeText(userVal));
+      } else {
+        ok = normalizeFormula(userVal) === normalizeFormula(q.comp.f);
+      }
+
+      if (!examStats[q.comp.fam]) examStats[q.comp.fam] = { hits: 0, total: 0 };
+      examStats[q.comp.fam].total++;
+      if (ok) { examScore++; examStats[q.comp.fam].hits++; }
+
+      const fb = document.getElementById('eFeedback');
+      const rightAns = q.dir === 'f2n' ? q.comp[currentLang][0] : q.comp.f;
+      const exp = currentLang === 'es' ? q.comp.expEs : q.comp.expEus;
+      const oxHtml = ok ? '' : renderOxBreakdown(q.comp);
+
+      fb.className = 'feedback ' + (ok ? 'correct' : 'incorrect');
+      fb.innerHTML = `<strong>${ok ? t.correct : t.incorrect}</strong>
+        <p>${t.correctAnswerLabel} <strong>${rightAns}</strong></p>
+        <p>${exp}</p>
+        ${oxHtml}`;
+
+      document.getElementById('eAnswer').disabled = true;
+      document.getElementById('eCheckBtn').style.display = 'none';
+      document.getElementById('eNextBtn').style.display = 'inline-block';
+      document.getElementById('examScoreLive').textContent = `${t.hits}: ${examScore}`;
+    }
+
+    function nextExamQuestion() {
+      examIndex++;
+      if (examIndex >= examQuestions.length) {
+        showExamSummary();
+      } else {
+        renderExamQuestion();
+      }
+    }
+
+    function showExamSummary() {
+      const t = I18N[currentLang];
+      document.getElementById('examPlayBox').style.display = 'none';
+      document.getElementById('examSummaryBox').style.display = 'block';
+      document.getElementById('summaryHeading').textContent = t.summaryHeading;
+      document.getElementById('summaryScore').textContent = `${examScore} / ${examQuestions.length}`;
+      const rows = Object.keys(examStats).map(fam => `
+        <tr>
+          <td>${t.families[fam]}</td>
+          <td>${examStats[fam].hits}</td>
+          <td>${examStats[fam].total}</td>
+        </tr>
+      `).join('');
+      document.getElementById('summaryDetails').innerHTML = `
+        <table>
+          <thead><tr><th>${t.thFam}</th><th>${t.thHits}</th><th>${t.thTotal}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    // Inicialización
+    renderUI();
+    nextPractice();
+  </script>
+</body>
+</html>
